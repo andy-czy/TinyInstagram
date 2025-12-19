@@ -1,0 +1,142 @@
+/* ===== Base ===== */
+:root {
+  --bg: #fafafa;
+  --card: #ffffff;
+  --text: #111111;
+  --muted: #6b7280;
+  --border: #dbdbdb;
+  --link: #00376b;
+  --max: 520px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 12px 60px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.35;
+}
+
+/* ===== Top nav (your three links) ===== */
+body > a[href="/"],
+body > a[href="/explore/"],
+body > a[href^="/users/"] {
+  display: inline-block;
+  margin-right: 14px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+body > a[href="/"]:hover,
+body > a[href="/explore/"]:hover,
+body > a[href^="/users/"]:hover {
+  text-decoration: underline;
+}
+
+/* ===== Feed container (wrap the whole body content visually) ===== */
+body {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+/* Remove default <br> spacing weirdness by making it smaller */
+br { display: block; margin: 10px 0; content: ""; }
+
+/* ===== Links ===== */
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* ===== Post card look ===== */
+/* Your HTML doesn't have a "post" wrapper, so we style the flow:
+   - make content photos look like cards
+   - give text blocks consistent spacing
+*/
+.contentphoto {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 10px 0 8px;
+}
+
+/* User header line */
+.userphoto {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* Make the username next to avatar look like IG */
+a > .userphoto + * {
+  vertical-align: middle;
+}
+
+/* Paragraph styling */
+p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+/* Likes */
+p:first-of-type {
+  font-weight: 600;
+}
+
+/* Caption/comment blocks (the ones with @user + text) */
+p a {
+  font-weight: 600;
+  color: var(--text);
+}
+p a:hover {
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+/* Muted timestamps (your "10 minutes ago", etc.) */
+a[href^="/posts/"] {
+  color: var(--muted);
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+/* Give each “post” some separation:
+   Use the timestamp link as an anchor for spacing after it */
+a[href^="/posts/"] + br + .contentphoto {
+  margin-top: 8px;
+}
+
+.contentphoto + p {
+  margin-top: 8px;
+}
+
+/* Add a subtle divider between posts:
+   We can approximate by adding padding + border before each new avatar line */
+.userphoto {
+  margin-top: 12px;
+}
+
+.userphoto:not(:first-child) {
+  /* this only applies if multiple userphotos appear, gives breathing room */
+}
+
+/* Make long feeds feel like cards by adding a background behind sections:
+   Since we don't have wrappers, we approximate with a background on images and spacing. */
+
+/* ===== Responsive tweaks ===== */
+@media (max-width: 420px) {
+  body { padding: 16px 10px 40px; }
+  .contentphoto { border-radius: 8px; }
+}

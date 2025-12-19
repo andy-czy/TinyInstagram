@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>insta485</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+<a href="/">Home</a>
+<a href="/explore/">explore</a>
+<a href="/users/{{logname}}/">{{logname}}</a>
+
+<p> Followers </p>
+
+{% for follower in followers %}
+<p>
+<a href="/users/{{follower.username}}/">
+    <img src="/uploads/{{follower.user_img_url}}" alt="{{follower.username}}" class="userphoto"> 
+    {{follower.username}}
+</a>
+</p>
+
+{% if follower.username != logname %}
+
+{% if follower.logname_follows_username %}
+following
+<form action="/following/?target=/users/{{follower.followee}}/followers/" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+    <input type="submit" name="unfollow" value="unfollow"/>
+    <input type="hidden" name="username" value="{{follower.username}}"/>
+    <input type="hidden" name="operation" value="unfollow"/>
+</form>
+{% else %}
+not following
+<form action="/following/?target=/users/{{follower.followee}}/followers/" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+    <input type="submit" name="follow" value="follow"/>
+    <input type="hidden" name="username" value="{{follower.username}}"/>
+    <input type="hidden" name="operation" value="follow"/>
+</form>
+{% endif %}
+
+{% endif %}
+
+
+
+{% endfor %}
+
+</body>
+</html>

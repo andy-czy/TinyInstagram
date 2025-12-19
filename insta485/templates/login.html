@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>insta485</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+<a href="/">Home</a>
+<a href="/accounts/login/">login</a>
+
+<form action="/accounts/?target=/" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+    <input type="text" name="username" placeholder="Username" required/>
+    <br>
+    <input type="password" name="password" placeholder="Password" required/>
+    <br>
+    <input type="submit" value="login"/>
+    <input type="hidden" name="operation" value="login"/>
+</form>
+
+<p>
+    Don't have an account? 
+    <a href="/accounts/create/">Sign up</a>
+</p>
+
+</body>
+</html>

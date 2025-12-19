@@ -1,0 +1,58 @@
+#!/bin/bash
+
+# Stop on errors, print commands
+# See https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
+set -Eeuo pipefail
+
+usage() {
+  echo "Usage: $0 (create|destroy|reset|dump)" >&2
+  exit 1
+}
+
+# Require exactly 1 argument
+[[ $# -eq 1 ]] || usage
+
+cmd="$1"
+
+case "$cmd" in
+  create)
+    if [[ -f var/insta485.sqlite3 ]]; then
+      echo "insta485db error: database already exists" >&2
+      exit 1
+    fi
+
+    echo "Creating database..."
+    mkdir -p var/uploads
+    sqlite3 var/insta485.sqlite3 < sql/schema.sql
+    sqlite3 var/insta485.sqlite3 < sql/data.sql
+    cp sql/uploads/* var/uploads/
+    ;;
+
+  destroy)
+    echo "Destroying database..."
+    rm -rf var/insta485.sqlite3 var/uploads
+    ;;
+
+  reset)
+    echo "Resetting database..."
+    rm -rf var/insta485.sqlite3 var/uploads
+
+    mkdir -p var/uploads
+    sqlite3 var/insta485.sqlite3 < sql/schema.sql
+    sqlite3 var/insta485.sqlite3 < sql/data.sql
+    cp sql/uploads/* var/uploads/
+    ;;
+
+  dump)
+    echo "Dumping database..."
+    sqlite3 -batch -line var/insta485.sqlite3 'SELECT * FROM users'
+    sqlite3 -batch -line var/insta485.sqlite3 'SELECT * FROM posts'
+    sqlite3 -batch -line var/insta485.sqlite3 'SELECT * FROM likes'
+    sqlite3 -batch -line var/insta485.sqlite3 'SELECT * FROM following'
+    sqlite3 -batch -line var/insta485.sqlite3 'SELECT * FROM comments'
+    ;;
+
+  *)
+    usage
+    ;;
+esac

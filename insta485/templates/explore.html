@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>insta485</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+<a href="/">Home</a>
+<a href="/explore/">explore</a>
+<a href="/users/{{logname}}/">{{logname}}</a>
+
+<p> Discover People </p>
+
+{% for nf in not_following %}
+    <p>
+    <a href="/users/{{nf.username}}/">
+    <img src="/uploads/{{nf.user_img_url}}" alt="{{nf.username}}" class="userphoto"> 
+    {{nf.username}}
+    </a>
+    </p>
+    <form action="/following/?target=/explore/" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+        <input type="submit" name="follow" value="follow"/>
+        <input type="hidden" name="username" value="{{nf.username}}"/>
+        <input type="hidden" name="operation" value="follow"/>
+    </form>
+{% endfor %}
+
+</body>
+</html>
