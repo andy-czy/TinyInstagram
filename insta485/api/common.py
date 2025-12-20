@@ -11,10 +11,17 @@ def check_password(password, password_db_string):
     return hash_obj.hexdigest() == stored_hash
 
 
-def check_auth(connection, username, password):
+def check_auth(connection):
     """HTTP Basic Access Authentication."""
+    if flask.session.get("logname") is not None:
+        return flask.session["logname"]
+    if flask.request.authorization is None:
+        flask.abort(403)
+    username = flask.request.authorization["username"]
+    password = flask.request.authorization["password"]
     user_info = connection.execute("SELECT * FROM users WHERE username = ?", (username, )).fetchone()
     if user_info is None:
         flask.abort(404)
     if not check_password(password, user_info["password"]):
         flask.abort(403)
+    return username

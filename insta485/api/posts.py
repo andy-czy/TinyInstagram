@@ -20,9 +20,7 @@ def show_services():
 def get_posts():
     """Retun N newest post urls and ids."""
     connection = insta485.model.get_db()
-    username = flask.request.authorization['username']
-    password = flask.request.authorization['password']
-    check_auth(connection, username, password)
+    username = check_auth(connection)
     size = flask.request.args.get("size", default=10, type=int)
     page = flask.request.args.get("page", default=0, type=int)
     if size <= 0 or page < 0:
@@ -56,36 +54,41 @@ def get_posts():
 
 @insta485.app.route('/api/v1/posts/<int:postid_url_slug>/')
 def get_post(postid_url_slug):
-    """Return post on postid.
-
-    Example:
-    {
-      "created": "2017-09-28 04:33:28",
-      "imgUrl": "/uploads/122a7d27ca1d7420a1072f695d9290fad4501a41.jpg",
-      "owner": "awdeorio",
-      "ownerImgUrl": "/uploads/e1a7c5c32973862ee15173b0259e3efdb6a391af.jpg",
-      "ownerShowUrl": "/users/awdeorio/",
-      "postShowUrl": "/posts/1/",
-      "postid": 1,
-      "url": "/api/v1/posts/1/"
-    }
-    """
+    """Return post on postid."""
     connection = insta485.model.get_db()
-    username = flask.request.authorization['username']
-    password = flask.request.authorization['password']
-    check_auth(connection, username, password)
+    username = check_auth(connection)
 
     post = connection.execute("SELECT * FROM posts WHERE postid = ?", (postid_url_slug, )).fetchone()
     if post is None:
         flask.abort(404)
-    context = {
-        "created": "2017-09-28 04:33:28",
-        "imgUrl": "/uploads/122a7d27ca1d7420a1072f695d9290fad4501a41.jpg",
-        "owner": "awdeorio",
-        "ownerImgUrl": "/uploads/e1a7c5c32973862ee15173b0259e3efdb6a391af.jpg",
-        "ownerShowUrl": "/users/awdeorio/",
-        "postShowUrl": f"/posts/{postid_url_slug}/",
-        "postid": postid_url_slug,
-        "url": flask.request.path,
-    }
+
+    context = {}
+
+    owner_img = connection.execute("SELECT filename FROM users WHERE username = ?", (post["owner"], )).fetchone()["filename"]
+    num_likes = connection.execute("SELECT COUNT(1) AS count FROM likes WHERE postid = ?", (postid_url_slug, )).fetchone()["count"]
+    logname_likes = connection.execute("SELECT likeid FROM likes WHERE owner = ? AND postid = ?", (username, postid_url_slug)).fetchone()
+    if logname_likes is None:
+        context["likes"] = {"lognameLikesThis": False, "numLikes": num_likes, "url": None}
+    else:
+        like_url = f"/api/v1/likes/{logname_likes["likeid"]}/"
+        context["likes"] = {"lognameLikesThis": True, "numLikes": num_likes, "url": like_url}
+
+    comments = connection.execute("SELECT commentid, owner, text FROM comments WHERE postid = ?", (postid_url_slug, )).fetchall()
+    for comment in comments:
+        comment["ownerShowUrl"] = f"/users/{comment["owner"]}/"
+        comment["url"] = f"/api/v1/comments/{comment["commentid"]}/"
+        comment["lognameOwnsThis"] = False
+        if username == comment["owner"]:
+            comment["lognameOwnsThis"] = True
+
+    context["comments"] = comments
+    context["owner"] = post["owner"]
+    context["postid"] = post["postid"]
+    context["url"] = flask.request.path
+    context["created"] = post["created"]
+    context["imgUrl"] = f"/uploads/{post["filename"]}"
+    context["ownerShowUrl"] = f"/users/{post["owner"]}/"
+    context["ownerImgUrl"] = f"/uploads/{owner_img}"
+    context["postShowUrl"] = f"/posts/{postid_url_slug}/"
+    context["comments_url"] = f"/api/v1/comments/?postid={postid_url_slug}"
     return flask.jsonify(**context)
