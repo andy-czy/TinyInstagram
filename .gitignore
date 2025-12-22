@@ -3,3 +3,4 @@ env/
 __pycache__/
 var/
 insta485.egg-info
+node_modules/
