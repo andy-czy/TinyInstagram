@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from "react";
+import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
+import utc from "dayjs/plugin/utc";
 
 // The parameter of this function is an object with a string called url inside it.
 // url is a prop for the Post component.
@@ -7,6 +10,13 @@ export default function Post({ url }) {
 
   const [imgUrl, setImgUrl] = useState("");
   const [owner, setOwner] = useState("");
+  const [postUrl,setPostUrl] = useState("")
+  const [created, setCreated] = useState("")
+  const [ownerImgUrl, setOwnerImgUrl] = useState("")
+  const [ownerShowUrl, setOwnerShowUrl] = useState("")
+
+  dayjs.extend(relativeTime);
+  dayjs.extend(utc);
 
   useEffect(() => {
     // Declare a boolean flag that we can use to cancel the API request.
@@ -24,6 +34,11 @@ export default function Post({ url }) {
         if (!ignoreStaleRequest) {
           setImgUrl(data.imgUrl);
           setOwner(data.owner);
+          setOwnerImgUrl(data.ownerImgUrl);
+          setOwnerShowUrl(data.ownerShowUrl);
+          setPostUrl(data.url)
+          const readableTime = dayjs.utc(data.created).local().fromNow();
+          setCreated(readableTime)
         }
       })
       .catch((error) => console.log(error));
@@ -39,8 +54,18 @@ export default function Post({ url }) {
   // Render post image and post owner
   return (
     <div className="post">
-      <img src={imgUrl} alt="post_image" />
-      <p>{owner}</p>
+      <div className="post-header">
+        <a href={ownerShowUrl} className="post-owner">
+          <img src={ownerImgUrl} alt={owner} className="userphoto" />
+          <span className="owner-name">{owner}</span>
+        </a>
+
+        <a href={postUrl} className="post-created">
+          {created}
+        </a>
+      </div>
+
+      <img src={imgUrl} alt="pic" className="contentphoto" />
     </div>
   );
 }

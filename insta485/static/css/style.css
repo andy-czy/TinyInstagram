@@ -140,3 +140,32 @@ a[href^="/posts/"] + br + .contentphoto {
   body { padding: 16px 10px 40px; }
   .contentphoto { border-radius: 8px; }
 }
+
+/* ===== Post wrapper ===== */
+.post {
+  margin-bottom: 20px;
+}
+
+/* ===== Header row ===== */
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* left + right */
+  margin-bottom: 8px;
+}
+
+/* Owner (avatar + name) */
+.post-owner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Timestamp on the right */
+.post-created {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}

@@ -4,6 +4,9 @@
 # See https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
 set -Eeuo pipefail
 
+npx eslint insta485/js
+npx prettier --check insta485/js
+
 pycodestyle insta485
 pydocstyle insta485
 pylint insta485
