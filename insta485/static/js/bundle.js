@@ -47,26 +47,30 @@ function Post(_ref) {
     _useState6 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_1__["default"])(_useState5, 2),
     postShowUrl = _useState6[0],
     setPostShowUrl = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(""),
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState8 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_1__["default"])(_useState7, 2),
-    created = _useState8[0],
-    setCreated = _useState8[1];
+    postid = _useState8[0],
+    setPostId = _useState8[1];
   var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(""),
     _useState0 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_1__["default"])(_useState9, 2),
-    ownerImgUrl = _useState0[0],
-    setOwnerImgUrl = _useState0[1];
+    created = _useState0[0],
+    setCreated = _useState0[1];
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(""),
     _useState10 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_1__["default"])(_useState1, 2),
-    ownerShowUrl = _useState10[0],
-    setOwnerShowUrl = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)({}),
+    ownerImgUrl = _useState10[0],
+    setOwnerImgUrl = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(""),
     _useState12 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_1__["default"])(_useState11, 2),
-    likes = _useState12[0],
-    setLikes = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
+    ownerShowUrl = _useState12[0],
+    setOwnerShowUrl = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)({}),
     _useState14 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_1__["default"])(_useState13, 2),
-    comments = _useState14[0],
-    setComments = _useState14[1];
+    likes = _useState14[0],
+    setLikes = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
+    _useState16 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_1__["default"])(_useState15, 2),
+    comments = _useState16[0],
+    setComments = _useState16[1];
   dayjs__WEBPACK_IMPORTED_MODULE_3___default().extend((dayjs_plugin_relativeTime__WEBPACK_IMPORTED_MODULE_4___default()));
   dayjs__WEBPACK_IMPORTED_MODULE_3___default().extend((dayjs_plugin_utc__WEBPACK_IMPORTED_MODULE_5___default()));
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(function () {
@@ -83,6 +87,7 @@ function Post(_ref) {
       // If ignoreStaleRequest was set to true, we want to ignore the results of the
       // the request. Otherwise, update the state to trigger a new render.
       if (!ignoreStaleRequest) {
+        setPostId(data.postid);
         setImgUrl(data.imgUrl);
         setOwner(data.owner);
         setOwnerImgUrl(data.ownerImgUrl);
@@ -145,7 +150,7 @@ function Post(_ref) {
     }, "Delete comment"));
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2___default().createElement("form", {
     "data-testid": "comment-form",
-    action: "/api/v1/comments/",
+    action: "/api/v1/comments/?postid=".concat(postid),
     method: "post"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2___default().createElement("input", {
     type: "text",

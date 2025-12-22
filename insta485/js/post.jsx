@@ -11,6 +11,7 @@ export default function Post({ url }) {
   const [imgUrl, setImgUrl] = useState("");
   const [owner, setOwner] = useState("");
   const [postShowUrl, setPostShowUrl] = useState("")
+  const [postid, setPostId] = useState(0)
   const [created, setCreated] = useState("")
   const [ownerImgUrl, setOwnerImgUrl] = useState("")
   const [ownerShowUrl, setOwnerShowUrl] = useState("")
@@ -34,6 +35,7 @@ export default function Post({ url }) {
         // If ignoreStaleRequest was set to true, we want to ignore the results of the
         // the request. Otherwise, update the state to trigger a new render.
         if (!ignoreStaleRequest) {
+          setPostId(data.postid)
           setImgUrl(data.imgUrl);
           setOwner(data.owner);
           setOwnerImgUrl(data.ownerImgUrl);
@@ -91,7 +93,7 @@ export default function Post({ url }) {
         </p>
       ))}
 
-      <form data-testid="comment-form" action='/api/v1/comments/' method="post">
+      <form data-testid="comment-form" action={`/api/v1/comments/?postid=${postid}`} method="post">
         <input type="text" name="text"/>
       </form>
     </div>

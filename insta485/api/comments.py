@@ -17,7 +17,7 @@ def create_comment():
     if post_exists is None:
         flask.abort(404)
     
-    text = flask.request.get_json()["text"]
+    text = flask.request.form["text"]
     connection.execute("INSERT INTO comments (owner, postid, text) VALUES (?, ?, ?)", (username, postid, text))
     commentid = connection.execute("SELECT last_insert_rowid() AS commentid FROM comments").fetchone()["commentid"]
     context = {"commentid": commentid}
