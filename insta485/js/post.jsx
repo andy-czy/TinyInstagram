@@ -10,10 +10,12 @@ export default function Post({ url }) {
 
   const [imgUrl, setImgUrl] = useState("");
   const [owner, setOwner] = useState("");
-  const [postUrl,setPostUrl] = useState("")
+  const [postShowUrl, setPostShowUrl] = useState("")
   const [created, setCreated] = useState("")
   const [ownerImgUrl, setOwnerImgUrl] = useState("")
   const [ownerShowUrl, setOwnerShowUrl] = useState("")
+  const [likes, setLikes] = useState({})
+  const [comments, setComments] = useState([])
 
   dayjs.extend(relativeTime);
   dayjs.extend(utc);
@@ -36,9 +38,11 @@ export default function Post({ url }) {
           setOwner(data.owner);
           setOwnerImgUrl(data.ownerImgUrl);
           setOwnerShowUrl(data.ownerShowUrl);
-          setPostUrl(data.url)
+          setPostShowUrl(data.postShowUrl)
           const readableTime = dayjs.utc(data.created).local().fromNow();
           setCreated(readableTime)
+          setLikes(data.likes)
+          setComments((prev) => [...prev, ...data.comments])
         }
       })
       .catch((error) => console.log(error));
@@ -60,12 +64,36 @@ export default function Post({ url }) {
           <span className="owner-name">{owner}</span>
         </a>
 
-        <a href={postUrl} className="post-created">
+        <a href={postShowUrl} className="post-created">
           {created}
         </a>
       </div>
 
       <img src={imgUrl} alt="pic" className="contentphoto" />
+
+      <button data-testid="like-unlike-button">
+        {likes.lognameLikesThis ? "unlike": "like"}
+      </button>
+      <p>{likes.numLikes == 1 ? '1 like': `${likes.numLikes} likes`}</p>
+
+      {comments.map(comment => (
+        <p key={comment.commentid} className="comment">
+          <span className="comment-text">
+            <a href={comment.ownerShowUrl}>{comment.owner} </a> 
+            <span data-testid="comment-text">{comment.text}</span>
+          </span>
+
+          {comment.lognameOwnsThis && (
+            <button data-testid="delete-comment-button" className="delete-comment">
+              Delete comment
+            </button>
+          )}
+        </p>
+      ))}
+
+      <form data-testid="comment-form" action='/api/v1/comments/' method="post">
+        <input type="text" name="text"/>
+      </form>
     </div>
   );
 }

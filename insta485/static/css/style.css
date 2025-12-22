@@ -169,3 +169,14 @@ a[href^="/posts/"] + br + .contentphoto {
   color: var(--muted);
   white-space: nowrap;
 }
+
+.comment {
+  display: flex;
+  justify-content: space-between; /* left + right */
+  align-items: center;
+  gap: 8px;
+}
+
+.comment-text {
+  flex: 1;              /* take remaining space */
+}
