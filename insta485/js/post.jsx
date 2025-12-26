@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import CommentForm from "./comment";
 import DeleteButton from "./delete";
-import {createLike, deleteLike} from "./like";
+import { createLike, deleteLike } from "./like";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import utc from "dayjs/plugin/utc";
@@ -13,13 +13,13 @@ export default function Post({ url }) {
 
   const [imgUrl, setImgUrl] = useState("");
   const [owner, setOwner] = useState("");
-  const [postShowUrl, setPostShowUrl] = useState("")
-  const [postid, setPostId] = useState(0)
-  const [created, setCreated] = useState("")
-  const [ownerImgUrl, setOwnerImgUrl] = useState("")
-  const [ownerShowUrl, setOwnerShowUrl] = useState("")
-  const [likes, setLikes] = useState({})
-  const [comments, setComments] = useState([])
+  const [postShowUrl, setPostShowUrl] = useState("");
+  const [postid, setPostId] = useState(0);
+  const [created, setCreated] = useState("");
+  const [ownerImgUrl, setOwnerImgUrl] = useState("");
+  const [ownerShowUrl, setOwnerShowUrl] = useState("");
+  const [likes, setLikes] = useState({});
+  const [comments, setComments] = useState([]);
 
   dayjs.extend(relativeTime);
   dayjs.extend(utc);
@@ -38,16 +38,16 @@ export default function Post({ url }) {
         // If ignoreStaleRequest was set to true, we want to ignore the results of the
         // the request. Otherwise, update the state to trigger a new render.
         if (!ignoreStaleRequest) {
-          setPostId(data.postid)
+          setPostId(data.postid);
           setImgUrl(data.imgUrl);
           setOwner(data.owner);
           setOwnerImgUrl(data.ownerImgUrl);
           setOwnerShowUrl(data.ownerShowUrl);
-          setPostShowUrl(data.postShowUrl)
+          setPostShowUrl(data.postShowUrl);
           const readableTime = dayjs.utc(data.created).local().fromNow();
-          setCreated(readableTime)
-          setLikes(data.likes)
-          setComments((prev) => [...prev, ...data.comments])
+          setCreated(readableTime);
+          setLikes(data.likes);
+          setComments((prev) => [...prev, ...data.comments]);
         }
       })
       .catch((error) => console.log(error));
@@ -74,9 +74,25 @@ export default function Post({ url }) {
         </a>
       </div>
 
-      <img src={imgUrl} alt="pic" className="contentphoto" />
+      <img
+        src={imgUrl}
+        alt="pic"
+        className="contentphoto"
+        onDoubleClick={() => {
+          if (likes.lognameLikesThis) return;
 
-      <button 
+          createLike(postid).then((data) => {
+            setLikes((prev) => ({
+              ...prev,
+              lognameLikesThis: true,
+              numLikes: prev.numLikes + 1,
+              url: data.url,
+            }));
+          });
+        }}
+      />
+
+      <button
         data-testid="like-unlike-button"
         onClick={() => {
           if (likes.lognameLikesThis) {
@@ -98,34 +114,33 @@ export default function Post({ url }) {
               }));
             });
           }
-        }}  
+        }}
       >
-        {likes.lognameLikesThis ? "unlike": "like"}
+        {likes.lognameLikesThis ? "unlike" : "like"}
       </button>
-      <p>{likes.numLikes == 1 ? '1 like': `${likes.numLikes} likes`}</p>
+      <p>{likes.numLikes == 1 ? "1 like" : `${likes.numLikes} likes`}</p>
 
-      {comments.map(comment => (
+      {comments.map((comment) => (
         <p key={comment.commentid} className="comment">
           <span className="comment-text">
-            <a href={comment.ownerShowUrl}>{comment.owner} </a> 
+            <a href={comment.ownerShowUrl}>{comment.owner} </a>
             <span data-testid="comment-text">{comment.text}</span>
           </span>
 
           {comment.lognameOwnsThis && (
-            <DeleteButton 
+            <DeleteButton
               commentid={comment.commentid}
-              onDelete={(id) => 
-                setComments((prev) =>
-                  prev.filter((c) => c.commentid !== id)
-                )
+              onDelete={(id) =>
+                setComments((prev) => prev.filter((c) => c.commentid !== id))
               }
             />
           )}
         </p>
       ))}
 
-      <CommentForm postid={postid}
-        onNewComment={(c) => setComments((prev) => [...prev,c])}
+      <CommentForm
+        postid={postid}
+        onNewComment={(c) => setComments((prev) => [...prev, c])}
       />
     </div>
   );

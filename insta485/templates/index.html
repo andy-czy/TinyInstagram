@@ -12,64 +12,6 @@
 <a href="/users/{{logname}}/">{{logname}}</a>
 
 
-<!-- <br>
-
-
-{% for post in posts %}
-
-<a href="/users/{{post.owner}}/">
-    <img src="/uploads/{{post.owner_img_url}}" alt="{{post.owner}}" class="userphoto"> 
-    {{post.owner}}
-</a>
-
-<a href="/posts/{{post.postid}}/">{{post.created}}</a>
-<br>
-
-<img src="/uploads/{{post.filename}}" alt="pic" class="contentphoto"> 
-
-
-{% if post.likes == 1 %}
-<p>1 like</p>
-{% else %}
-<p>{{ post.likes }} likes</p>
-{% endif %}
-
-{% for comment in post.comments %}
-<p>
-<a href="/users/{{comment.owner}}/">{{comment.owner}}</a> {{comment.text}}
-</p>
-{% endfor %}
-
-{% if not post.liked %}
-
-<form action="/likes/?target=/" method="post" enctype="multipart/form-data">
-  <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
-  <input type="hidden" name="operation" value="like"/>
-  <input type="hidden" name="postid" value="{{post.postid}}"/>
-  <input type="submit" name="like" value="like"/>
-</form>
-
-{% else %}
-
-<form action="/likes/?target=/" method="post" enctype="multipart/form-data">
-  <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
-  <input type="hidden" name="operation" value="unlike"/>
-  <input type="hidden" name="postid" value="{{post.postid}}"/>
-  <input type="submit" name="unlike" value="unlike"/>
-</form>
-
-{% endif %}
-
-<form action="/comments/?target=/" method="post" enctype="multipart/form-data">
-  <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
-  <input type="hidden" name="operation" value="create"/>
-  <input type="hidden" name="postid" value="{{post.postid}}"/>
-  <input type="text" name="text" required/>
-  <input type="submit" name="comment" value="comment"/>
-</form>
-
-{% endfor %} -->
-
 <div id="reactEntry">
   Loading ...
 </div>
