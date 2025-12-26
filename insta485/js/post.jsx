@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from "react";
+import CommentForm from "./comment";
+import DeleteButton from "./delete";
+import {createLike, deleteLike} from "./like";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import utc from "dayjs/plugin/utc";
@@ -73,7 +76,30 @@ export default function Post({ url }) {
 
       <img src={imgUrl} alt="pic" className="contentphoto" />
 
-      <button data-testid="like-unlike-button">
+      <button 
+        data-testid="like-unlike-button"
+        onClick={() => {
+          if (likes.lognameLikesThis) {
+            deleteLike(likes.url).then(() => {
+              setLikes((prev) => ({
+                ...prev,
+                lognameLikesThis: false,
+                numLikes: prev.numLikes - 1,
+                url: null,
+              }));
+            });
+          } else {
+            createLike(postid).then((data) => {
+              setLikes((prev) => ({
+                ...prev,
+                lognameLikesThis: true,
+                numLikes: prev.numLikes + 1,
+                url: data.url,
+              }));
+            });
+          }
+        }}  
+      >
         {likes.lognameLikesThis ? "unlike": "like"}
       </button>
       <p>{likes.numLikes == 1 ? '1 like': `${likes.numLikes} likes`}</p>
@@ -86,16 +112,21 @@ export default function Post({ url }) {
           </span>
 
           {comment.lognameOwnsThis && (
-            <button data-testid="delete-comment-button" className="delete-comment">
-              Delete comment
-            </button>
+            <DeleteButton 
+              commentid={comment.commentid}
+              onDelete={(id) => 
+                setComments((prev) =>
+                  prev.filter((c) => c.commentid !== id)
+                )
+              }
+            />
           )}
         </p>
       ))}
 
-      <form data-testid="comment-form" action={`/api/v1/comments/?postid=${postid}`} method="post">
-        <input type="text" name="text"/>
-      </form>
+      <CommentForm postid={postid}
+        onNewComment={(c) => setComments((prev) => [...prev,c])}
+      />
     </div>
   );
 }
