@@ -92,7 +92,7 @@ export default function Post({ url, postid: postidProp }) {
           {created}
         </a>
       </div>
-
+      {/* check imgurl exists before showing the image */}
       {imgUrl && (
         <img
           src={imgUrl}
@@ -112,7 +112,7 @@ export default function Post({ url, postid: postidProp }) {
           }}
         />
       )}
-
+      {/* check likes exist before showing the button */}
       {likes && (
         <>
           <button

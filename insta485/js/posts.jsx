@@ -49,11 +49,6 @@ export default function Posts({ url }) {
       next={fetchNext}
       hasMore={hasMore}
       loader={<p>Loading...</p>}
-      endMessage={
-        <p style={{ textAlign: "center" }}>
-          <b>Yay! You have seen it all</b>
-        </p>
-      }
     >
       {posts.map((p) => (
         <Post key={p.url} url={p.url} postid={p.postid} />

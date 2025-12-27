@@ -440,12 +440,7 @@ function Posts(_ref) {
     dataLength: posts.length,
     next: fetchNext,
     hasMore: hasMore,
-    loader: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2___default().createElement("p", null, "Loading..."),
-    endMessage: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2___default().createElement("p", {
-      style: {
-        textAlign: "center"
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2___default().createElement("b", null, "Yay! You have seen it all"))
+    loader: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2___default().createElement("p", null, "Loading...")
   }, posts.map(function (p) {
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2___default().createElement(_post__WEBPACK_IMPORTED_MODULE_4__["default"], {
       key: p.url,
