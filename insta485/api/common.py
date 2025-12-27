@@ -1,6 +1,6 @@
+"""Utility functions for API functions."""
 import hashlib
 import flask
-import insta485
 
 
 def check_password(password, password_db_string):
@@ -19,7 +19,8 @@ def check_auth(connection):
         flask.abort(403)
     username = flask.request.authorization["username"]
     password = flask.request.authorization["password"]
-    user_info = connection.execute("SELECT * FROM users WHERE username = ?", (username, )).fetchone()
+    user_info = connection.execute("SELECT * FROM users WHERE "
+                                   "username = ?", (username, )).fetchone()
     if user_info is None:
         flask.abort(404)
     if not check_password(password, user_info["password"]):

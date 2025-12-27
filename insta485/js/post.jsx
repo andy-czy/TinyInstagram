@@ -6,6 +6,9 @@ import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import utc from "dayjs/plugin/utc";
 
+dayjs.extend(relativeTime);
+dayjs.extend(utc);
+
 // The parameter of this function is an object with a string called url inside it.
 // url is a prop for the Post component.
 export default function Post({ url }) {
@@ -20,9 +23,6 @@ export default function Post({ url }) {
   const [ownerShowUrl, setOwnerShowUrl] = useState("");
   const [likes, setLikes] = useState({});
   const [comments, setComments] = useState([]);
-
-  dayjs.extend(relativeTime);
-  dayjs.extend(utc);
 
   useEffect(() => {
     // Declare a boolean flag that we can use to cancel the API request.
@@ -65,16 +65,16 @@ export default function Post({ url }) {
     <div className="post">
       <div className="post-header">
         <a href={ownerShowUrl} className="post-owner">
-          <img src={ownerImgUrl} alt={owner} className="userphoto" />
+          {ownerImgUrl && <img src={ownerImgUrl} alt={owner} className="userphoto" />}
           <span className="owner-name">{owner}</span>
         </a>
 
-        <a href={postShowUrl} className="post-created">
+        <a href={postShowUrl} data-testid="post-time-ago" className="post-created">
           {created}
         </a>
       </div>
 
-      <img
+      {imgUrl && <img
         src={imgUrl}
         alt="pic"
         className="contentphoto"
@@ -90,7 +90,7 @@ export default function Post({ url }) {
             }));
           });
         }}
-      />
+      />}
 
       <button
         data-testid="like-unlike-button"

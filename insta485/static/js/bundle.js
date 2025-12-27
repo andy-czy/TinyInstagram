@@ -27,7 +27,7 @@ function createComment(_ref) {
     method: "POST",
     credentials: "same-origin",
     headers: {
-      content_type: 'application/json'
+      content_type: "application/json"
     },
     body: body
   }).then(function (res) {
@@ -179,6 +179,8 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 
 
 
+dayjs__WEBPACK_IMPORTED_MODULE_7___default().extend((dayjs_plugin_relativeTime__WEBPACK_IMPORTED_MODULE_8___default()));
+dayjs__WEBPACK_IMPORTED_MODULE_7___default().extend((dayjs_plugin_utc__WEBPACK_IMPORTED_MODULE_9___default()));
 
 // The parameter of this function is an object with a string called url inside it.
 // url is a prop for the Post component.
@@ -222,8 +224,6 @@ function Post(_ref) {
     _useState16 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState15, 2),
     comments = _useState16[0],
     setComments = _useState16[1];
-  dayjs__WEBPACK_IMPORTED_MODULE_7___default().extend((dayjs_plugin_relativeTime__WEBPACK_IMPORTED_MODULE_8___default()));
-  dayjs__WEBPACK_IMPORTED_MODULE_7___default().extend((dayjs_plugin_utc__WEBPACK_IMPORTED_MODULE_9___default()));
   (0,react__WEBPACK_IMPORTED_MODULE_3__.useEffect)(function () {
     // Declare a boolean flag that we can use to cancel the API request.
     var ignoreStaleRequest = false;
@@ -270,7 +270,7 @@ function Post(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("a", {
     href: ownerShowUrl,
     className: "post-owner"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("img", {
+  }, ownerImgUrl && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("img", {
     src: ownerImgUrl,
     alt: owner,
     className: "userphoto"
@@ -278,8 +278,9 @@ function Post(_ref) {
     className: "owner-name"
   }, owner)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("a", {
     href: postShowUrl,
+    "data-testid": "post-time-ago",
     className: "post-created"
-  }, created)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("img", {
+  }, created)), imgUrl && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("img", {
     src: imgUrl,
     alt: "pic",
     className: "contentphoto",
@@ -320,7 +321,7 @@ function Post(_ref) {
         });
       }
     }
-  }, likes.lognameLikesThis ? "unlike" : "like"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("p", null, likes.numLikes == 1 ? '1 like' : "".concat(likes.numLikes, " likes")), comments.map(function (comment) {
+  }, likes.lognameLikesThis ? "unlike" : "like"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("p", null, likes.numLikes == 1 ? "1 like" : "".concat(likes.numLikes, " likes")), comments.map(function (comment) {
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("p", {
       key: comment.commentid,
       className: "comment"
