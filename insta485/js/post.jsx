@@ -11,13 +11,14 @@ dayjs.extend(utc);
 
 // The parameter of this function is an object with a string called url inside it.
 // url is a prop for the Post component.
-export default function Post({ url }) {
+export default function Post({ url, postid: postidProp }) {
   /* Display image and post owner of a single post */
 
   const [imgUrl, setImgUrl] = useState("");
   const [owner, setOwner] = useState("");
   const [postShowUrl, setPostShowUrl] = useState("");
-  const [postid, setPostId] = useState(0);
+  const [postid, setPostId] = useState(postidProp);
+  const [createdRaw, setCreatedRaw] = useState(null);
   const [created, setCreated] = useState("");
   const [ownerImgUrl, setOwnerImgUrl] = useState("");
   const [ownerShowUrl, setOwnerShowUrl] = useState("");
@@ -44,10 +45,10 @@ export default function Post({ url }) {
           setOwnerImgUrl(data.ownerImgUrl);
           setOwnerShowUrl(data.ownerShowUrl);
           setPostShowUrl(data.postShowUrl);
-          const readableTime = dayjs.utc(data.created).local().fromNow();
-          setCreated(readableTime);
+          setCreatedRaw(data.created);
+          setCreated(dayjs.utc(data.created).local().fromNow());
           setLikes(data.likes);
-          setComments((prev) => [...prev, ...data.comments]);
+          setComments(data.comments);
         }
       })
       .catch((error) => console.log(error));
@@ -60,37 +61,57 @@ export default function Post({ url }) {
     };
   }, [url]);
 
+  useEffect(() => {
+    if (!createdRaw) return;
+
+    const update = () => {
+      setCreated(dayjs.utc(createdRaw).local().fromNow());
+    };
+
+    update();
+    const id = setInterval(update, 60 * 1000);
+    return () => clearInterval(id);
+  }, [createdRaw]);
+
   // Render post image and post owner
   return (
     <div className="post">
       <div className="post-header">
         <a href={ownerShowUrl} className="post-owner">
-          {ownerImgUrl && <img src={ownerImgUrl} alt={owner} className="userphoto" />}
+          {ownerImgUrl && (
+            <img src={ownerImgUrl} alt={owner} className="userphoto" />
+          )}
           <span className="owner-name">{owner}</span>
         </a>
 
-        <a href={postShowUrl} data-testid="post-time-ago" className="post-created">
+        <a
+          href={postShowUrl}
+          data-testid="post-time-ago"
+          className="post-created"
+        >
           {created}
         </a>
       </div>
 
-      {imgUrl && <img
-        src={imgUrl}
-        alt="pic"
-        className="contentphoto"
-        onDoubleClick={() => {
-          if (likes.lognameLikesThis) return;
+      {imgUrl && (
+        <img
+          src={imgUrl}
+          alt="pic"
+          className="contentphoto"
+          onDoubleClick={() => {
+            if (likes.lognameLikesThis) return;
 
-          createLike(postid).then((data) => {
-            setLikes((prev) => ({
-              ...prev,
-              lognameLikesThis: true,
-              numLikes: prev.numLikes + 1,
-              url: data.url,
-            }));
-          });
-        }}
-      />}
+            createLike(postid).then((data) => {
+              setLikes((prev) => ({
+                ...prev,
+                lognameLikesThis: true,
+                numLikes: prev.numLikes + 1,
+                url: data.url,
+              }));
+            });
+          }}
+        />
+      )}
 
       <button
         data-testid="like-unlike-button"

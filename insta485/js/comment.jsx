@@ -7,7 +7,7 @@ function createComment({ postid, text }) {
     method: "POST",
     credentials: "same-origin",
     headers: {
-      content_type: "application/json",
+      "Content-Type": "application/x-www-form-urlencoded",
     },
     body,
   }).then((res) => {
@@ -21,6 +21,7 @@ export default function CommentForm({ postid, onNewComment }) {
 
   function handleSubmit(e) {
     e.preventDefault();
+    if (!postid) return;
     if (!text.trim()) return;
 
     createComment({ postid, text })

@@ -56,7 +56,7 @@ export default function Posts({ url }) {
       }
     >
       {posts.map((p) => (
-        <Post key={p.url} url={p.url} />
+        <Post key={p.url} url={p.url} postid={p.postid} />
       ))}
     </InfiniteScroll>
   );

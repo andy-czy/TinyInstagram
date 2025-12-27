@@ -27,7 +27,7 @@ function createComment(_ref) {
     method: "POST",
     credentials: "same-origin",
     headers: {
-      content_type: "application/json"
+      "Content-Type": "application/x-www-form-urlencoded"
     },
     body: body
   }).then(function (res) {
@@ -44,6 +44,7 @@ function CommentForm(_ref2) {
     setText = _useState2[1];
   function handleSubmit(e) {
     e.preventDefault();
+    if (!postid) return;
     if (!text.trim()) return;
     createComment({
       postid: postid,
@@ -153,8 +154,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ Post)
 /* harmony export */ });
-/* harmony import */ var _babel_runtime_helpers_defineProperty__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/helpers/defineProperty */ "./node_modules/@babel/runtime/helpers/esm/defineProperty.js");
-/* harmony import */ var _babel_runtime_helpers_toConsumableArray__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @babel/runtime/helpers/toConsumableArray */ "./node_modules/@babel/runtime/helpers/esm/toConsumableArray.js");
+/* harmony import */ var _babel_runtime_helpers_toConsumableArray__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/helpers/toConsumableArray */ "./node_modules/@babel/runtime/helpers/esm/toConsumableArray.js");
+/* harmony import */ var _babel_runtime_helpers_defineProperty__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @babel/runtime/helpers/defineProperty */ "./node_modules/@babel/runtime/helpers/esm/defineProperty.js");
 /* harmony import */ var _babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @babel/runtime/helpers/slicedToArray */ "./node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_3__);
@@ -171,7 +172,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { (0,_babel_runtime_helpers_defineProperty__WEBPACK_IMPORTED_MODULE_0__["default"])(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { (0,_babel_runtime_helpers_defineProperty__WEBPACK_IMPORTED_MODULE_1__["default"])(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 
 
 
@@ -185,7 +186,8 @@ dayjs__WEBPACK_IMPORTED_MODULE_7___default().extend((dayjs_plugin_utc__WEBPACK_I
 // The parameter of this function is an object with a string called url inside it.
 // url is a prop for the Post component.
 function Post(_ref) {
-  var url = _ref.url;
+  var url = _ref.url,
+    postidProp = _ref.postid;
   /* Display image and post owner of a single post */
 
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(""),
@@ -200,30 +202,34 @@ function Post(_ref) {
     _useState6 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState5, 2),
     postShowUrl = _useState6[0],
     setPostShowUrl = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(0),
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(postidProp),
     _useState8 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState7, 2),
     postid = _useState8[0],
     setPostId = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(""),
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(null),
     _useState0 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState9, 2),
-    created = _useState0[0],
-    setCreated = _useState0[1];
+    createdRaw = _useState0[0],
+    setCreatedRaw = _useState0[1];
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(""),
     _useState10 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState1, 2),
-    ownerImgUrl = _useState10[0],
-    setOwnerImgUrl = _useState10[1];
+    created = _useState10[0],
+    setCreated = _useState10[1];
   var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(""),
     _useState12 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState11, 2),
-    ownerShowUrl = _useState12[0],
-    setOwnerShowUrl = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)({}),
+    ownerImgUrl = _useState12[0],
+    setOwnerImgUrl = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(""),
     _useState14 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState13, 2),
-    likes = _useState14[0],
-    setLikes = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)([]),
+    ownerShowUrl = _useState14[0],
+    setOwnerShowUrl = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)({}),
     _useState16 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState15, 2),
-    comments = _useState16[0],
-    setComments = _useState16[1];
+    likes = _useState16[0],
+    setLikes = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)([]),
+    _useState18 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState17, 2),
+    comments = _useState18[0],
+    setComments = _useState18[1];
   (0,react__WEBPACK_IMPORTED_MODULE_3__.useEffect)(function () {
     // Declare a boolean flag that we can use to cancel the API request.
     var ignoreStaleRequest = false;
@@ -244,12 +250,10 @@ function Post(_ref) {
         setOwnerImgUrl(data.ownerImgUrl);
         setOwnerShowUrl(data.ownerShowUrl);
         setPostShowUrl(data.postShowUrl);
-        var readableTime = dayjs__WEBPACK_IMPORTED_MODULE_7___default().utc(data.created).local().fromNow();
-        setCreated(readableTime);
+        setCreatedRaw(data.created);
+        setCreated(dayjs__WEBPACK_IMPORTED_MODULE_7___default().utc(data.created).local().fromNow());
         setLikes(data.likes);
-        setComments(function (prev) {
-          return [].concat((0,_babel_runtime_helpers_toConsumableArray__WEBPACK_IMPORTED_MODULE_1__["default"])(prev), (0,_babel_runtime_helpers_toConsumableArray__WEBPACK_IMPORTED_MODULE_1__["default"])(data.comments));
-        });
+        setComments(data.comments);
       }
     })["catch"](function (error) {
       return console.log(error);
@@ -261,6 +265,17 @@ function Post(_ref) {
       ignoreStaleRequest = true;
     };
   }, [url]);
+  (0,react__WEBPACK_IMPORTED_MODULE_3__.useEffect)(function () {
+    if (!createdRaw) return;
+    var update = function update() {
+      setCreated(dayjs__WEBPACK_IMPORTED_MODULE_7___default().utc(createdRaw).local().fromNow());
+    };
+    update();
+    var id = setInterval(update, 60 * 1000);
+    return function () {
+      return clearInterval(id);
+    };
+  }, [createdRaw]);
 
   // Render post image and post owner
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("div", {
@@ -345,7 +360,7 @@ function Post(_ref) {
     postid: postid,
     onNewComment: function onNewComment(c) {
       return setComments(function (prev) {
-        return [].concat((0,_babel_runtime_helpers_toConsumableArray__WEBPACK_IMPORTED_MODULE_1__["default"])(prev), [c]);
+        return [].concat((0,_babel_runtime_helpers_toConsumableArray__WEBPACK_IMPORTED_MODULE_0__["default"])(prev), [c]);
       });
     }
   }));
@@ -434,7 +449,8 @@ function Posts(_ref) {
   }, posts.map(function (p) {
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2___default().createElement(_post__WEBPACK_IMPORTED_MODULE_4__["default"], {
       key: p.url,
-      url: p.url
+      url: p.url,
+      postid: p.postid
     });
   }));
 }
