@@ -222,7 +222,7 @@ function Post(_ref) {
     _useState14 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState13, 2),
     ownerShowUrl = _useState14[0],
     setOwnerShowUrl = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)({}),
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(null),
     _useState16 = (0,_babel_runtime_helpers_slicedToArray__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState15, 2),
     likes = _useState16[0],
     setLikes = _useState16[1];
@@ -311,7 +311,7 @@ function Post(_ref) {
         });
       });
     }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("button", {
+  }), likes && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement((react__WEBPACK_IMPORTED_MODULE_3___default().Fragment), null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("button", {
     "data-testid": "like-unlike-button",
     onClick: function onClick() {
       if (likes.lognameLikesThis) {
@@ -336,7 +336,7 @@ function Post(_ref) {
         });
       }
     }
-  }, likes.lognameLikesThis ? "unlike" : "like"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("p", null, likes.numLikes == 1 ? "1 like" : "".concat(likes.numLikes, " likes")), comments.map(function (comment) {
+  }, likes.lognameLikesThis ? "unlike" : "like"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("p", null, likes.numLikes == 1 ? "1 like" : "".concat(likes.numLikes, " likes"))), comments.map(function (comment) {
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3___default().createElement("p", {
       key: comment.commentid,
       className: "comment"

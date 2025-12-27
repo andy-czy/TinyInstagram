@@ -22,7 +22,7 @@ export default function Post({ url, postid: postidProp }) {
   const [created, setCreated] = useState("");
   const [ownerImgUrl, setOwnerImgUrl] = useState("");
   const [ownerShowUrl, setOwnerShowUrl] = useState("");
-  const [likes, setLikes] = useState({});
+  const [likes, setLikes] = useState(null);
   const [comments, setComments] = useState([]);
 
   useEffect(() => {
@@ -113,33 +113,37 @@ export default function Post({ url, postid: postidProp }) {
         />
       )}
 
-      <button
-        data-testid="like-unlike-button"
-        onClick={() => {
-          if (likes.lognameLikesThis) {
-            deleteLike(likes.url).then(() => {
-              setLikes((prev) => ({
-                ...prev,
-                lognameLikesThis: false,
-                numLikes: prev.numLikes - 1,
-                url: null,
-              }));
-            });
-          } else {
-            createLike(postid).then((data) => {
-              setLikes((prev) => ({
-                ...prev,
-                lognameLikesThis: true,
-                numLikes: prev.numLikes + 1,
-                url: data.url,
-              }));
-            });
-          }
-        }}
-      >
-        {likes.lognameLikesThis ? "unlike" : "like"}
-      </button>
-      <p>{likes.numLikes == 1 ? "1 like" : `${likes.numLikes} likes`}</p>
+      {likes && (
+        <>
+          <button
+            data-testid="like-unlike-button"
+            onClick={() => {
+              if (likes.lognameLikesThis) {
+                deleteLike(likes.url).then(() => {
+                  setLikes((prev) => ({
+                    ...prev,
+                    lognameLikesThis: false,
+                    numLikes: prev.numLikes - 1,
+                    url: null,
+                  }));
+                });
+              } else {
+                createLike(postid).then((data) => {
+                  setLikes((prev) => ({
+                    ...prev,
+                    lognameLikesThis: true,
+                    numLikes: prev.numLikes + 1,
+                    url: data.url,
+                  }));
+                });
+              }
+            }}
+          >
+            {likes.lognameLikesThis ? "unlike" : "like"}
+          </button>
+          <p>{likes.numLikes == 1 ? "1 like" : `${likes.numLikes} likes`}</p>
+        </>
+      )}
 
       {comments.map((comment) => (
         <p key={comment.commentid} className="comment">
